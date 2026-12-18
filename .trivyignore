@@ -1,0 +1,5 @@
+﻿# False positive: pip 26.3.1 embedded SBOM reports setuptools 70.3.0.
+# Actual installed setuptools is 84.2.1.
+# pip vendors only pkg_resources; vulnerable package_index.py is absent.
+# Verified inside devops-cicd-app:2.2.
+CVE-2025-47273
