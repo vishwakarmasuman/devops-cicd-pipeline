@@ -52,3 +52,15 @@ jobs:
           tags: |
             sumanvish/devops-cicd-app:latest
             sumanvish/devops-cicd-app:${{ github.sha }}
+      
+      # Step 8: Scan Docker image for vulnerabilities
+      - name: Run Trivy vulnerability scanner
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: 'docker.io/sumanvish/devops-cicd-app:${{ github.sha }}'
+          format: 'table'
+          exit-code: '1'
+          ignore-unfixed: true
+          vuln-type: 'os,library'
+          severity: 'CRITICAL,HIGH'
+
